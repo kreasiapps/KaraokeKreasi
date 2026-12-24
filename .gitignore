@@ -1,0 +1,4 @@
+android-tv/app/build/
+*.apk
+*.idsig
+.DS_Store
