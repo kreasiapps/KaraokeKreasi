@@ -7,7 +7,7 @@ Bagian dari [Kreasi Apps](https://kreasiapps.github.io/) oleh Budijoi.
 
 ▶️ **Coba langsung:** https://kreasiapps.github.io/KaraokeKreasi/
 
-![KaraokeKreasi tema gelap hitam+biru](screenshots/utama-gelap.png)
+![KaraokeKreasi tema gelap hitam+biru](screenshots/utama-gelap.svg)
 
 ## Fitur
 
@@ -51,13 +51,13 @@ Bagian dari [Kreasi Apps](https://kreasiapps.github.io/) oleh Budijoi.
 
 | Pencarian lagu | QR Remote |
 |---|---|
-| ![Modal pencarian dengan filter nada](screenshots/pencarian.png) | ![Modal QR Remote](screenshots/qr-remote.png) |
+| ![Modal pencarian dengan filter nada](screenshots/pencarian.svg) | ![Modal QR Remote](screenshots/qr-remote.svg) |
 
 | HP jadi remote + mikrofon | Ukuran layar TV (960×540) |
 |---|---|
-| ![Halaman remote di HP](screenshots/hp-remote.png) | ![Layout satu layar di ukuran TV](screenshots/mode-tv.png) |
+| ![Halaman remote di HP](screenshots/hp-remote.svg) | ![Layout satu layar di ukuran TV](screenshots/mode-tv.svg) |
 
-![Tema terang](screenshots/utama-terang.png)
+![Tema terang](screenshots/utama-terang.svg)
 
 ## Cara pakai
 
@@ -127,7 +127,7 @@ dulu sebelum keluar. Lihat
 
 ```
 index.html          aplikasi web (satu file)
-screenshots/        tangkapan layar untuk README ini
+screenshots/        tangkapan layar README (SVG, PNG tertanam)
 android-tv/         APK Android TV (WebView + D-pad)
 ```
 

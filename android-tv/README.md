@@ -23,6 +23,7 @@ menyiksa, jadi memang itu jalur utamanya.
 ## Build
 
 ```bash
+pip install pillow   # sekali saja, untuk ikon+banner
 bash build-apk-manual.sh
 # hasil: app/build/manual/karaokekreasi-tv-v1.0.1.apk
 ```
