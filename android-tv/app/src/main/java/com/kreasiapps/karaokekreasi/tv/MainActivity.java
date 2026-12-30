@@ -1,6 +1,8 @@
 package com.kreasiapps.karaokekreasi.tv;
 
+import android.Manifest;
 import android.app.Activity;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.Color;
 import android.os.Build;
@@ -10,6 +12,7 @@ import android.view.KeyEvent;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowManager;
+import android.webkit.PermissionRequest;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
@@ -40,6 +43,8 @@ public class MainActivity extends Activity {
     private WebChromeClient.CustomViewCallback customCallback;
     private FrameLayout root;
     private long lastBackAt = 0;
+    private PermissionRequest pendingMicRequest;
+    private static final int REQ_RECORD_AUDIO = 77;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -167,6 +172,29 @@ public class MainActivity extends Activity {
             }
 
             @Override
+            public void onPermissionRequest(final PermissionRequest request) {
+                // Mic colokan/USB dari halaman KaraokeKreasi: hanya audio,
+                // hanya origin situs kita, dan tetap lewat izin Android.
+                boolean wantsAudio = false;
+                for (String r : request.getResources()) {
+                    if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) wantsAudio = true;
+                }
+                String origin = request.getOrigin() == null ? "" : request.getOrigin().toString();
+                if (!wantsAudio || !origin.startsWith("https://kreasiapps.github.io")) {
+                    request.deny();
+                    return;
+                }
+                if (checkSelfPermission(Manifest.permission.RECORD_AUDIO)
+                        == PackageManager.PERMISSION_GRANTED) {
+                    request.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                } else {
+                    pendingMicRequest = request;
+                    requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO},
+                            REQ_RECORD_AUDIO);
+                }
+            }
+
+            @Override
             public void onShowCustomView(View view, CustomViewCallback callback) {
                 // Video YouTube layar penuh.
                 if (customView != null) {
@@ -193,6 +221,25 @@ public class MainActivity extends Activity {
                 immersive();
             }
         });
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, String[] permissions,
+                                           int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+        if (requestCode != REQ_RECORD_AUDIO || pendingMicRequest == null) return;
+        boolean granted = grantResults.length > 0
+                && grantResults[0] == PackageManager.PERMISSION_GRANTED;
+        if (granted) {
+            pendingMicRequest.grant(
+                    new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+        } else {
+            pendingMicRequest.deny();
+            Toast.makeText(this,
+                    "Izin mikrofon ditolak — mic colokan belum bisa dipakai",
+                    Toast.LENGTH_LONG).show();
+        }
+        pendingMicRequest = null;
     }
 
     private void immersive() {

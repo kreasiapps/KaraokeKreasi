@@ -27,6 +27,11 @@ Bagian dari [Kreasi Apps](https://kreasiapps.github.io/) oleh Budijoi.
   lagu berikutnya, ulang dari awal, volume, favorit, dan nilai
   penampilan. Tanpa server sendiri (PeerJS/WebRTC), kode ruangan
   bisa diganti kapan saja dan tautan lama langsung tidak berlaku.
+- **Mikrofon colokan** — headset ber-mic (jack combo 3,5 mm/TRRS)
+  atau mic USB yang dicolok ke perangkat layar utama bisa langsung
+  jadi mic karaoke: pilih perangkatnya di panel Mikrofon, tekan
+  **Gunakan mic colokan**, izin mic diminta browser/Android.
+  Tanpa jeda Wi-Fi, diproses echo/reverb/limiter yang sama.
 - **Mikrofon HP** — dari halaman remote, HP bisa jadi mic karaoke.
   Suara dikirim WebRTC ke layar utama lalu diproses WebAudio:
   volume per mic, echo, reverb ruangan, dan limiter anti-pecah.
@@ -93,7 +98,7 @@ python3 -m http.server 8000
 # lalu buka http://localhost:8000
 ```
 
-Catatan: QR Remote dan Mikrofon HP hanya berfungsi penuh setelah
+Catatan: QR Remote, Mikrofon HP, dan Mikrofon colokan hanya berfungsi penuh setelah
 halaman dipasang online lewat HTTPS (mis. GitHub Pages), bukan dari
 file lokal — HP harus bisa membuka tautan remote-nya.
 

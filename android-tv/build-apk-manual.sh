@@ -13,15 +13,10 @@ ANDROID_JAR="$ANDROID_HOME/platforms/android-34/android.jar"
 OUT="app/build/manual"
 DEBUG_KS="${DEBUG_KEYSTORE:-$HOME/.android/debug.keystore}"
 PKG="com.kreasiapps.karaokekreasi.tv"
-APK_NAME="karaokekreasi-tv-v1.0.1.apk"
+APK_NAME="karaokekreasi-tv-v1.0.2.apk"
 
 rm -rf "$OUT"
 mkdir -p "$OUT/compiled" "$OUT/gen" "$OUT/classes" "$OUT/dex"
-
-if [ ! -f app/src/main/res/drawable/tv_banner.png ]; then
-  echo "== buat ikon + banner (generate-icons.py, butuh Pillow) =="
-  python3 generate-icons.py
-fi
 
 echo "== aapt2 compile =="
 "$BT/aapt2" compile --dir app/src/main/res -o "$OUT/compiled/res.zip"
@@ -36,8 +31,8 @@ sed "s|<manifest |<manifest package=\"$PKG\" |" \
   --java "$OUT/gen" \
   --min-sdk-version 23 \
   --target-sdk-version 34 \
-  --version-code 2 \
-  --version-name 1.0.1 \
+  --version-code 3 \
+  --version-name 1.0.2 \
   "$OUT/compiled/res.zip"
 
 echo "== javac =="
